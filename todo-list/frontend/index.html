@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List - Менеджер задач</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">✓</div>
+                <div class="logo-text">
+                    <h1>TaskFlow</h1>
+                    <p>Управляй задачами</p>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-filter="all">
+                    <span class="nav-icon">📋</span>
+                    <span>Все задачи</span>
+                    <span class="nav-count" id="allCount">0</span>
+                </button>
+                <button class="nav-item" data-filter="active">
+                    <span class="nav-icon">🔄</span>
+                    <span>Активные</span>
+                    <span class="nav-count" id="activeCount">0</span>
+                </button>
+                <button class="nav-item" data-filter="completed">
+                    <span class="nav-icon">✅</span>
+                    <span>Выполненные</span>
+                    <span class="nav-count" id="completedCount">0</span>
+                </button>
+            </nav>
+            
+            <div class="priority-filters">
+                <h4>Приоритет</h4>
+                <button class="priority-btn" data-priority="all">Все</button>
+                <button class="priority-btn" data-priority="high">🔥 Высокий</button>
+                <button class="priority-btn" data-priority="medium">⚡ Средний</button>
+                <button class="priority-btn" data-priority="low">💚 Низкий</button>
+            </div>
+            
+            <button class="clear-completed-btn" id="clearCompletedBtn">
+                🗑️ Очистить выполненные
+            </button>
+            
+            <div class="stats" id="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Всего</span>
+                    <span class="stat-value" id="totalTasks">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Активных</span>
+                    <span class="stat-value" id="activeTasks">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Выполнено</span>
+                    <span class="stat-value" id="completedTasks">0</span>
+                </div>
+            </div>
+            
+            <div class="api-status" id="apiStatus">
+                <span class="status-dot"></span>
+                <span>Соединение...</span>
+            </div>
+        </aside>
+        
+        <!-- Основная область -->
+        <main class="main-content">
+            <div class="chat-header">
+                <div class="header-title">
+                    <h2>Чат-бот помощник</h2>
+                    <p>Управляйте задачами через диалог</p>
+                </div>
+                <button class="clear-history-btn" id="clearHistoryBtn" title="Очистить историю">
+                    🗑️
+                </button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <div class="bot-icon">🤖</div>
+                        <div class="message-text">
+                            Привет! Я ваш помощник по задачам.<br><br>
+                            <strong>Что я умею:</strong><br>
+                            • <strong>создать</strong> - добавить новую задачу<br>
+                            • <strong>показать</strong> - список всех задач<br>
+                            • <strong>выполнить [ID]</strong> - отметить как выполненную<br>
+                            • <strong>активные</strong> - показать активные задачи<br>
+                            • <strong>высокие</strong> - задачи с высоким приоритетом<br>
+                            • <strong>очистить</strong> - очистить историю чата<br><br>
+                            Попробуйте написать "создать"!
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-area">
+                <input type="text" id="userInput" placeholder="Напишите сообщение..." autocomplete="off">
+                <button id="sendBtn">
+                    <span>➤</span>
+                </button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
